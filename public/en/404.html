@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Page not found · DemioCraft</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14110F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: Sora; src: url(/fonts/Sora.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+    html { background: #14110F; color: #F7F6F3; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+    main { width: min(560px, 100% - 48px); }
+    img { width: 56px; height: auto; display: block; margin-bottom: 40px; }
+    h1 { font: 700 clamp(2rem, 1.2rem + 3vw, 3rem)/1.1 Sora, system-ui, sans-serif; letter-spacing: -.03em; margin: 0 0 16px; }
+    p { color: #B9B2AA; margin: 0 0 32px; }
+    a.btn { display: inline-block; padding: 14px 22px; background: #F7F6F3; color: #14110F; text-decoration: none; font-weight: 600; }
+    a.btn:focus-visible { outline: 2px solid #E0482B; outline-offset: 3px; }
+    html[data-time="day"] { background: #E7E2D9; color: #14110F; }
+    html[data-time="day"] p { color: rgba(20, 17, 15, .72); }
+    html[data-time="day"] a.btn { background: #14110F; color: #F7F6F3; }
+  </style>
+  <!-- dia ou noite: cópia de time() em site-parts.js (esta página não passa pelo Vite) -->
+  <script>
+    (function (r) {
+      var S = [[7.9, 17.6], [7.6, 18.2], [7.0, 18.7], [7.2, 20.2], [6.7, 20.7], [6.4, 21.1], [6.6, 21.1], [7.0, 20.6], [7.4, 19.9], [7.8, 19.2], [7.4, 17.5], [7.8, 17.3]];
+      var K = 'demio-tema', q = /[?&](dia|noite|auto)(?=$|[&=])/.exec(location.search);
+      function get(st) { try { return st.getItem(K); } catch (e) { return null; } }
+      function hora() { var d = new Date(), s = S[d.getMonth()], h = d.getHours() + d.getMinutes() / 60; return h >= s[0] && h < s[1]; }
+      try {
+        if (q && q[1] === 'auto') { sessionStorage.removeItem(K); localStorage.removeItem(K); }
+        else if (q) sessionStorage.setItem(K, q[1]);
+      } catch (e) {}
+      window.demioDia = function () {
+        var f = (q && q[1] !== 'auto' && q[1]) || get(sessionStorage) || get(localStorage);
+        return f ? f === 'dia' : hora();
+      };
+      window.demioEscolher = function (dia) {
+        q = null;
+        try {
+          sessionStorage.removeItem(K);
+          if (dia === hora()) localStorage.removeItem(K); else localStorage.setItem(K, dia ? 'dia' : 'noite');
+        } catch (e) {}
+      };
+      var dia = window.demioDia(), m = document.querySelector('meta[name="theme-color"]');
+      r.dataset.time = dia ? 'day' : 'night';
+      if (m) { m.dataset.night = m.content; if (dia && m.content === '#14110F') m.content = '#E7E2D9'; }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <main>
+    <img src="/brand/DemioCraft-symbol-white.svg" alt="" width="56" height="56">
+    <h1>This page doesn’t exist.</h1>
+    <p>The address may be wrong, or the page has moved.</p>
+    <a class="btn" href="/">Back to the home page</a>
+  </main>
+  <script>if (document.documentElement.dataset.time === "day") document.querySelector("main img").src = "/brand/DemioCraft-symbol.svg";</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+// Publicação na Cloudflare (Worker com os ficheiros do site). Ver LEIA-ME.md, «Publicar».
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "demiocraft-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "vars": { "PT_HOST": "demiocraft.pt", "EN_HOST": "demiocraft.com" },
+  // demiocraft.pt abre em português e demiocraft.com em inglês; os www redirecionam para eles (ver worker/index.js).
+  "routes": [
+    { "pattern": "demiocraft.com", "custom_domain": true },
+    { "pattern": "www.demiocraft.com", "custom_domain": true },
+    { "pattern": "demiocraft.pt", "custom_domain": true },
+    { "pattern": "www.demiocraft.pt", "custom_domain": true }
+  ],
+  "observability": { "enabled": false }
+}

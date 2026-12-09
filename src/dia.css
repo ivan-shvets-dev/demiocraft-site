@@ -1,0 +1,77 @@
+/* DemioCraft · o site de dia (6 dez 2026).
+   Pedido do Ivan, depois da crítica: de dia, os capítulos escuros ficam mais claros (pedra, não branco),
+   com o texto escuro; à noite ficam a tinta. O script no <head> (site-parts.js, time) põe
+   <html data-time="day|night"> pela hora de quem visita, antes de pintar. Carregado depois de pages.css. */
+
+html[data-time='day'] { --ink-bg: var(--stone); }
+html[data-time='day'] body { color: var(--ink); }
+
+/* Capítulos «tinta» passam a pedra: texto a tinta, vermelho escuro para ler */
+html[data-time='day'] .theme-ink {
+  --fg: var(--ink);
+  --muted: rgba(20, 17, 15, .72); --faint: rgba(20, 17, 15, .62);
+  --line: rgba(20, 17, 15, .14); --line-strong: rgba(20, 17, 15, .45);
+  --accent-text: var(--red-deep); --red-hot: var(--red-deep);
+}
+html[data-time='day'] .theme-ink .btn--light { --b-bg: var(--ink); --b-fg: var(--marble); }
+html[data-time='day'] .theme-ink .btn--light:hover { --b-bg: #2a2420; }
+html[data-time='day'] .theme-ink .btn--line:hover { --b-bg: rgba(20, 17, 15, .06); }
+
+/* Aberturas: a mesma luz vermelha, mais suave sobre a pedra */
+/* (o fundo é o de style.css: aqui mudam só a força da luz vermelha e a luz branca; --ink-bg já é a pedra) */
+html[data-time='day'] .hero { --glow-a: .09; --wash: 255, 255, 255; --wash-a: .45; }
+html[data-time='day'] .phero { --glow-a: .08; --wash: 255, 255, 255; --wash-a: .45; }
+html[data-time='day'] .contact { --glow-a: .1; }
+html[data-time='day'] .contact__mark { opacity: .06; }
+html[data-time='day'] .split__col:nth-child(2) h3::before { background: #D9782F; }
+
+/* Cabeçalho, menu e dock */
+html[data-time='day'] .top[data-theme='ink'] {
+  --top-fg: var(--ink); --top-bg: rgba(231, 226, 217, .84); --top-line: rgba(20, 17, 15, .1);
+}
+html[data-time='day'] .top[data-theme='ink'] .top__cta { --b-fg: var(--marble); }
+html[data-time='day'] .menu { background: var(--stone); color: var(--ink); }
+html[data-time='day'] .menu a { border-bottom-color: rgba(20, 17, 15, .12); }
+html[data-time='day'] .menu a[aria-current='page'] { color: var(--red-deep); }
+html[data-time='day'] .dock {
+  color: var(--ink); background: rgba(247, 246, 243, .82);
+  border-color: rgba(20, 17, 15, .12); box-shadow: 0 18px 40px -20px rgba(20, 17, 15, .35);
+}
+html[data-time='day'] .dock__pause { background: rgba(20, 17, 15, .07); }
+html[data-time='day'] .dock__pause:hover { background: rgba(20, 17, 15, .12); }
+
+/* Ecrãs e telemóveis sobre a pedra: sombras mais leves */
+html[data-time='day'] .theme-ink .phone {
+  box-shadow: 0 0 0 1px rgba(20, 17, 15, .22), 0 1px 0 1px rgba(255, 255, 255, .12) inset, 0 40px 70px -36px rgba(20, 17, 15, .5);
+}
+html[data-time='day'] .theme-ink .media { border-color: rgba(20, 17, 15, .18); }
+
+/* Apps: as camadas da app */
+html[data-time='day'] .stack__layer {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .4));
+  box-shadow: inset 0 0 0 1px rgba(20, 17, 15, .14), 0 30px 60px -30px rgba(20, 17, 15, .35);
+  color: rgba(20, 17, 15, .62);
+}
+html[data-time='day'] .stack__layer span { color: var(--ink); }
+html[data-time='day'] .stack__layer--screen {
+  background: #050505;
+  box-shadow: inset 0 0 0 1px rgba(20, 17, 15, .3), 0 50px 90px -30px rgba(20, 17, 15, .55);
+}
+
+/* Websites: a parede de sites desvanece para a pedra */
+html[data-time='day'] .wall__plane img { box-shadow: 0 0 0 1px rgba(20, 17, 15, .14), 0 40px 70px -40px rgba(20, 17, 15, .55); }
+html[data-time='day'] .wall::after {
+  background:
+    linear-gradient(90deg, var(--stone) 40%, rgba(231, 226, 217, 0) 62%),
+    linear-gradient(to top, var(--stone), transparent 24%);
+}
+/* até 860 px a parede fica por baixo do texto e desvanece com uma máscara (pages.css): não há véu */
+
+/* Ao pôr ou nascer do sol com a página aberta, as cores mudam devagar (main.js põe a classe por 1,4 s) */
+html.is-turning *, html.is-turning *::before, html.is-turning *::after {
+  transition: background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease, fill 1.2s ease !important;
+}
+/* Clique no botão dia/noite: a mesma troca, mais rápida */
+html.is-flipping *, html.is-flipping *::before, html.is-flipping *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important;
+}

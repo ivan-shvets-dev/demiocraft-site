@@ -1,0 +1,14 @@
+{
+  "_nota": "Endereços usados no site. site_pt abre em português e site_en em inglês. Quando os domínios mudarem, altera aqui e corre o PUBLICAR.command (e, se mudares site_pt ou site_en, também PT_HOST e EN_HOST em wrangler.jsonc). Os sites de exemplo estão nos subdomínios de demiocraft.pt (ver ../subdominios/LEIA-ME.md). Desde 9 dez 2026: flashscan (site da app) e flashscan_loja (a app na App Store).",
+  "site_pt": "https://demiocraft.pt",
+  "site_en": "https://demiocraft.com",
+  "alva": "https://alva.demiocraft.pt",
+  "forma": "https://forma.demiocraft.pt",
+  "central": "https://central.demiocraft.pt",
+  "arcozelo": "https://arcozelo.demiocraft.pt",
+  "prumo": "https://prumo.demiocraft.pt",
+  "saldray": "https://saldray.demiocraft.pt",
+  "email": "hello@example.com",
+  "flashscan": "https://flashscan.demiocraft.pt",
+  "flashscan_loja": "https://apps.apple.com/app/id6822886027"
+}

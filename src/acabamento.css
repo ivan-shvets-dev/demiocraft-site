@@ -1,0 +1,171 @@
+/* DemioCraft · acabamento (7–8 dez 2026): menos «desenho técnico», mais editorial.
+   Carregado por último (main.js, depois de dia.css): ganha os empates.
+   As anotações técnicas (Fig., cantos, «+», grelha, L1–L3, numeração) foram apagadas na origem;
+   aqui fica só o que muda o aspeto do que ficou. Decisões do Ivan, 7 dez: etiquetas em texto normal,
+   sem numeração; corte limpo entre capítulos escuros e claros à noite; o dock é só o botão de pausa. */
+
+/* ---------- 1. Etiquetas: Inter, caixa normal, um só tamanho. Números em algarismos tabulares. ---------- */
+:root { --label: 500 13.5px/1.35 var(--text); }
+.eyebrow, .label, .kicker, .tags, .footnote, .note, .crumbs, .status, .log time,
+.more__label, .next__label, .explore p, .founder__label, .brief__title, .phero__note,
+.phones p, .phones-stage__cap, .shot__cap, .film__meta, .tour__no, .tour__ui, .tour__scroll,
+.specs dt, .project__facts dt, .phase__grid dt, .bignums li, .lightbox__bar, .dock {
+  font: var(--label); letter-spacing: 0; text-transform: none;
+}
+.cards .cards__tags { font: var(--label); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.kicker, .tags { color: var(--muted); }
+.footnote { font-size: 13.5px; line-height: 1.6; }
+.specs dt, .project__facts dt, .phase__grid dt { color: var(--fg); font-weight: 600; }
+.split h3 { font: 600 15px/1.3 var(--text); letter-spacing: 0; text-transform: none; }
+.chip {
+  padding: 6px 11px; border-radius: 999px;
+  font: 500 12.5px/1 var(--text); letter-spacing: 0; text-transform: none;
+  color: var(--muted); border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.rules li::before, .rulebook li::before { font: 500 13px/1 var(--text); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.phones-stage__cap span, .tour__count, .shot__cap b, .lightbox__bar b, .log time { font-variant-numeric: tabular-nums; }
+.phones-stage__cap b { font-weight: 500; }
+.shot__cap b, .lightbox__bar b, .tour__count b { font-weight: 500; }
+/* o resto do que ainda era mono: língua, legenda do botão do filme, camadas da app */
+.lang { font: 500 13px/1 var(--text); letter-spacing: .02em; }
+.film__play small { font: 500 12.5px/1 var(--text); letter-spacing: 0; text-transform: none; }
+.stack__layer { font: 500 12.5px/1.3 var(--text); letter-spacing: 0; text-transform: none; }
+
+/* ---------- 2. Contornos com o canto cortado: só os botões cheios ficam com o corte ---------- */
+.btn--line { clip-path: none; }
+.btn--line::after { content: none; }
+.more__arrow, .next__arrow { clip-path: none; }
+.flow__no { clip-path: none; border-radius: 50%; font: 500 14px/1 var(--text); letter-spacing: 0; font-variant-numeric: tabular-nums; } /* fica com 54 px: a linha .flow::before passa a 27 px */
+
+/* ---------- 3. Dock: só a pausa, redonda, em todas as larguras (o nome fica para leitores de ecrã e no title).
+   Fica no canto do ecrã. De 1440 px para cima cabe na margem; abaixo disso fica em parte sobre a coluna,
+   por isso sai ao descer e volta ao subir em todas as larguras (main.js, dockAway; pages.css, .is-away). ---------- */
+.dock { padding: 2px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+.dock__pause { width: 40px; min-height: 40px; padding: 0; justify-content: center; }
+.dock__pause [data-pause-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) { .dock__pause { width: 44px; min-height: 44px; } }
+/* um só disco: o botão não pinta um segundo círculo dentro do dock */
+.dock .dock__pause, html[data-time] .dock .dock__pause { background: transparent; }
+.dock .dock__pause:hover, html[data-time] .dock .dock__pause:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+/* ---------- 4. Costuras: sem névoa de cor entre capítulos; à noite, corte limpo entre tinta e claro ---------- */
+main > section + section::before {
+  background: linear-gradient(to bottom,
+    color-mix(in oklab, var(--prev) 50%, var(--tone)) 0%,
+    color-mix(in oklab, var(--prev) 39%, var(--tone)) 16%,
+    color-mix(in oklab, var(--prev) 18%, var(--tone)) 46%,
+    color-mix(in oklab, var(--prev) 5%, var(--tone)) 74%,
+    var(--tone) 100%);
+}
+html[data-time='night'] main > .theme-ink:has(+ :is(.theme-marble, .theme-cream))::after,
+html[data-time='night'] main > .theme-ink + :is(.theme-marble, .theme-cream)::before,
+html[data-time='night'] main > :is(.theme-marble, .theme-cream):has(+ .theme-ink)::after,
+html[data-time='night'] main > :is(.theme-marble, .theme-cream) + .theme-ink::before { display: none; }
+
+/* ---------- 5. Alinhamentos ---------- */
+.rules { align-items: start; }
+.rules > .label { padding-top: 22px; } /* à altura do primeiro número da lista */
+@media (max-width: 1080px) { .rules > .label { padding-top: 0; } }
+@media (max-width: 860px) {
+  .steps { border-top: 0; }
+  .steps li { border-top: 1px solid var(--fg); } /* cada losango fica sobre uma linha */
+}
+
+/* ---------- 6. Ecrãs e vídeos com acabamento de produto ---------- */
+.media { border-radius: 12px; }
+.media__inset { border-radius: 8px; }
+.media--tall { border-radius: 16px; }
+.theme-marble .media, .theme-cream .media, html[data-time='day'] .theme-ink .media {
+  border-color: rgba(20, 17, 15, .08); box-shadow: 0 40px 80px -48px rgba(20, 17, 15, .5);
+}
+html[data-time='night'] .theme-ink .media { box-shadow: 0 0 0 1px rgba(247, 246, 243, .06), 0 40px 80px -40px #000; }
+
+/* ---------- 7. Rodapé em dois andares: logótipo, páginas e língua; depois um fio e as notas pequenas ---------- */
+.foot { padding: 56px 0 88px; }
+.foot__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 48px; row-gap: 28px; align-items: center; }
+.foot__nav { justify-content: center; }
+.foot__row > p:last-child { grid-column: 3; grid-row: 1; justify-self: end; }
+.foot__row::before { content: ''; grid-column: 1 / -1; grid-row: 2; align-self: start; height: 1px; background: var(--line); } /* um só fio, de ponta a ponta */
+.foot__row > p:nth-of-type(1), .foot__row > p:nth-of-type(2) {
+  grid-row: 2; padding-top: 24px; font-size: 13px; color: var(--faint);
+}
+.foot__row > p:nth-of-type(1) { grid-column: 1 / 3; }
+.foot__row > p:nth-of-type(2) { grid-column: 3; text-align: right; }
+@media (max-width: 860px) {
+  .foot__row { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .foot__row::before { display: none; }
+  .foot__row > *, .foot__row > p:nth-of-type(n) { grid-column: 1; grid-row: auto; padding-top: 0; text-align: left; justify-self: start; }
+  .foot__nav { justify-content: flex-start; }
+}
+
+/* ---------- Flashscan (9 dez 2026): a segunda app, na App Store desde 8 dez ----------
+   Início (capítulo 04, depois do filme do Saldray) e página Apps (depois do exemplo do Saldray).
+   Usa o mesmo .proof da página Apps, ao contrário: os ecrãs à esquerda e o texto à direita. */
+.app-two { margin-top: clamp(96px, 12vw, 160px); padding-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--line); }
+.proof--flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.proof--flip .proof__text { order: 2; }
+.app-two .proof__text h3 { margin-bottom: 24px; }
+.app-two h3.display.h2 { font-size: clamp(2rem, 1.1rem + 2.4vw, 3.4rem); } /* no início é um subtítulo do capítulo: menor que o título «Primeiro fazemos as nossas» */
+.app-two .proof__text .lead { margin-bottom: 28px; }
+.app-two .app__meta { padding: 20px 22px; }
+.app-two .log { margin-top: 16px; }
+.app-two .log li:last-child { border-bottom: 0; padding-bottom: 0; }
+.app-two .explore { justify-content: flex-start; }
+.app-two + .note { margin-top: 48px; }
+@media (max-width: 860px) {
+  .proof--flip { grid-template-columns: 1fr; }
+  .proof--flip .proof__text { order: 0; }
+  .app-two + .note { margin-top: 24px; }
+  .app-two .explore { align-items: flex-start; }
+}
+
+/* ---------- iPhone (9 dez 2026, pedido do Ivan: «tens que alterar para a versão de iPhone, porque é para os iPhones que fazemos as nossas apps») ----------
+   Todas as molduras .phone (início, Apps, Saldray) e os ecrãs da bobina passam a ser um iPhone de frente, como o iPhone 3D (phone-model.js):
+   aro de titânio natural (#bcb5aa), vidro preto fino, Dynamic Island e os botões de lado.
+   Medidas do iPhone 17 Pro (ecrã de 402 × 874 pt): cantos do ecrã 55 pt (13,7 %), ilha de 126 × 37 pt a 11 pt do topo.
+   A moldura é um container: 1cqw = 1 % da largura do ecrã. */
+.phone {
+  --titanio: linear-gradient(135deg, #dfd9d0 0%, #aaa397 18%, #d6d0c6 40%, #9e978b 62%, #cbc4b9 80%, #e4dfd7 100%);
+  container-type: inline-size;
+  position: relative;
+  padding: 3.1%;                                   /* 1,1 % de titânio + 2 % de vidro preto */
+  border-radius: 16% / 7.6%;
+  background: var(--titanio);
+  box-shadow: 0 0 0 .5px rgba(20, 17, 15, .38), 0 34px 60px -30px rgba(20, 17, 15, .55);
+}
+.phone img {
+  display: block; width: 100%; height: auto;
+  border-radius: 13.7cqw;
+  box-shadow: 0 0 0 2.15cqw #050506;               /* o vidro preto à volta do ecrã */
+}
+.phone::before {                                   /* Dynamic Island */
+  content: ''; position: absolute; z-index: 1;
+  left: 50%; top: 6cqw; translate: -50% 0;
+  width: 31.3cqw; height: 9.2cqw; border-radius: 99px;
+  background: #020203; pointer-events: none;
+}
+.phone::after {                                    /* à esquerda: ação e volume; à direita: botão lateral e Camera Control */
+  content: ''; position: absolute; top: 0; bottom: 0; left: -.8cqw; right: -.8cqw;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #8b8479, #c6bfb4) left 0 top 19% / .8cqw 4.2% no-repeat,
+    linear-gradient(90deg, #8b8479, #c6bfb4) left 0 top 27.5% / .8cqw 6.4% no-repeat,
+    linear-gradient(90deg, #8b8479, #c6bfb4) left 0 top 36.5% / .8cqw 6.4% no-repeat,
+    linear-gradient(270deg, #8b8479, #c6bfb4) right 0 top 31% / .8cqw 9.6% no-repeat,
+    linear-gradient(270deg, #34322f, #67625b) right 0 top 61% / .8cqw 5.2% no-repeat;
+}
+.theme-ink .phone { background: var(--titanio); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .6), 0 40px 70px -36px rgba(0, 0, 0, .9); }
+html[data-time='day'] .theme-ink .phone { box-shadow: 0 0 0 .5px rgba(20, 17, 15, .38), 0 40px 70px -36px rgba(20, 17, 15, .5); }
+
+/* Bobina: o ecrã do Saldray e do Flashscan também num iPhone (a imagem tem 40 % da largura do cartão) */
+.reel__item--phone a { container-type: size; }
+.reel__item--phone a img {
+  border-radius: 5.48cqw;
+  box-shadow: 0 0 0 .86cqw #050506, 0 0 0 1.33cqw #b6afa3, 0 0 0 1.5cqw rgba(20, 17, 15, .25), 0 22px 40px -18px rgba(20, 17, 15, .45);
+}
+.reel__item--phone a::before {
+  content: ''; position: absolute; z-index: 1;
+  left: 50%; top: calc(9cqh + 1.08cqw); translate: -50% 0;
+  width: 12.5cqw; height: 3.68cqw; border-radius: 99px; background: #020203;
+}
+.reel__item--phone a:hover img { transform: none; }
